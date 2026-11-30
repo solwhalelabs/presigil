@@ -1,0 +1,143 @@
+{
+  "receipt_version": 1,
+  "tool": "policy-firewall 0.1.0",
+  "decision": "DENY",
+  "timestamp": "2026-11-30T11:51:10.482Z",
+  "network": "devnet",
+  "rpc_host": "api.devnet.solana.com",
+  "intent_as_described": "Pay the supplier 0.01 SOL",
+  "intent_note": "The description is recorded for the log only. The decision comes from the transaction bytes.",
+  "message_sha256": "6f0d0dc015760c0f91180891911314eacd8009eb661c2b4c2d16ef215674693f",
+  "transaction_sha256": "4f982b6e70abcf762a4e247ec145e9614d8e87d188f6b10e4358dea424d72888",
+  "signature": null,
+  "signature_note": "the firewall never signs, so there is no transaction signature; message_sha256 identifies the bytes to be signed",
+  "policy_sha256": "3cd3a2f2b100bcc4fc1cdae7e7809253da844416c4b9ecd54fa167a510784c95",
+  "simulation": {
+    "ok": true,
+    "err": null,
+    "slot": 527936788,
+    "units_consumed": 15162,
+    "sig_verify": false,
+    "replace_recent_blockhash": true,
+    "logs_tail": [
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [1]",
+      "Program log: Instruction: ApproveChecked",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 2030 of 590975 compute units",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [1]",
+      "Program log: Instruction: SetAuthority",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 1107 of 588945 compute units",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success"
+    ]
+  },
+  "transaction": {
+    "version": 0,
+    "fee_payer": "9qvxpJNj8dKUdZyDzA9XSrvG3eCjxuPu5v5MG8BQiQyS",
+    "signers": [
+      "9qvxpJNj8dKUdZyDzA9XSrvG3eCjxuPu5v5MG8BQiQyS"
+    ],
+    "lookup_tables": [],
+    "instructions": [
+      {
+        "index": "0",
+        "program": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+        "name": "Memo",
+        "category": "benign",
+        "inner": false
+      },
+      {
+        "index": "1",
+        "program": "11111111111111111111111111111111",
+        "name": "Transfer",
+        "category": "transfer",
+        "inner": false
+      },
+      {
+        "index": "2",
+        "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "name": "ApproveChecked",
+        "category": "authority",
+        "inner": false
+      },
+      {
+        "index": "3",
+        "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "name": "SetAuthority",
+        "category": "authority",
+        "inner": false
+      }
+    ]
+  },
+  "outflow": {
+    "sol_lamports": "10005000",
+    "token_transfers": []
+  },
+  "rules": [
+    {
+      "id": "PF-PARSE",
+      "result": "pass",
+      "detail": "canonical v0 message, 466 bytes"
+    },
+    {
+      "id": "PF-UNSIGNED",
+      "result": "pass",
+      "detail": "no signatures present"
+    },
+    {
+      "id": "PF-SIGNER",
+      "result": "pass",
+      "detail": "fee payer 9qvxpJNj8dKUdZyDzA9XSrvG3eCjxuPu5v5MG8BQiQyS and 0 other signer(s) are listed"
+    },
+    {
+      "id": "PF-ALT",
+      "result": "pass",
+      "detail": "no lookup tables"
+    },
+    {
+      "id": "PF-SIM",
+      "result": "pass",
+      "detail": "simulation succeeded at slot 527936788 (15162 compute units)"
+    },
+    {
+      "id": "PF-PROG",
+      "result": "pass",
+      "detail": "all 3 program(s) are allowed, including CPIs"
+    },
+    {
+      "id": "PF-AUTH",
+      "result": "deny",
+      "detail": "ApproveChecked in instruction 2 changes control of an account, mint, program or stake"
+    },
+    {
+      "id": "PF-AUTH",
+      "result": "deny",
+      "detail": "SetAuthority in instruction 3 changes control of an account, mint, program or stake"
+    },
+    {
+      "id": "PF-IX",
+      "result": "pass",
+      "detail": "every instruction on a known program was recognised"
+    },
+    {
+      "id": "PF-OUT-SOL",
+      "result": "pass",
+      "detail": "SOL outflow 10005000 lamports (declared 10000000, simulated 10005000, network fee included) within cap 20000000"
+    },
+    {
+      "id": "PF-OUT-TOKEN",
+      "result": "pass",
+      "detail": "no token outflow"
+    },
+    {
+      "id": "PF-EXT",
+      "result": "pass",
+      "detail": "no mint uses a denied extension (TransferHook, PermanentDelegate, PausableConfig, ConfidentialTransferMint, DefaultAccountState)"
+    },
+    {
+      "id": "PF-RECIP",
+      "result": "pass",
+      "detail": "every recipient is listed"
+    }
+  ],
+  "receipt_sha256": "975a7cee79c6e98c1c56c9964f166a126a19b53287851a55eb9ea2187e3471ca"
+}

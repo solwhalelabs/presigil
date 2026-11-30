@@ -1,0 +1,24 @@
+{
+  "name": "policy-firewall",
+  "version": "0.1.0",
+  "description": "Pre-sign policy firewall for Solana transactions: inspect and simulate, never sign",
+  "main": "src/firewall.ts",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "demo": "sh demo/run.sh"
+  },
+  "author": "SolWhale Labs",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "bs58": "^4.0.1"
+  },
+  "bin": {
+    "pfw": "src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

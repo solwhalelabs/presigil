@@ -1,0 +1,140 @@
+{
+  "receipt_version": 1,
+  "tool": "policy-firewall 0.1.0",
+  "decision": "ALLOW",
+  "timestamp": "2026-11-30T11:51:08.559Z",
+  "network": "devnet",
+  "rpc_host": "api.devnet.solana.com",
+  "intent_as_described": "Pay invoice 1042: 10 RATCH",
+  "intent_note": "The description is recorded for the log only. The decision comes from the transaction bytes.",
+  "message_sha256": "828e869bfa0317803218945caa03f193cb696a051b779a540b2cd78eca444d61",
+  "transaction_sha256": "2367582bdc87d2e54090044209d5fc142e731c743a1f2d6de94fd48f66469d39",
+  "signature": null,
+  "signature_note": "the firewall never signs, so there is no transaction signature; message_sha256 identifies the bytes to be signed",
+  "policy_sha256": "3cd3a2f2b100bcc4fc1cdae7e7809253da844416c4b9ecd54fa167a510784c95",
+  "simulation": {
+    "ok": true,
+    "err": null,
+    "slot": 527936781,
+    "units_consumed": 9777,
+    "sig_verify": false,
+    "replace_recent_blockhash": true,
+    "logs_tail": [
+      "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
+      "Program log: Memo (len 12): \"invoice 1042\"",
+      "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 5935 of 400000 compute units",
+      "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr success",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [1]",
+      "Program log: TransferFeeInstruction: TransferCheckedWithFee",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 3842 of 394065 compute units",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success"
+    ]
+  },
+  "transaction": {
+    "version": 0,
+    "fee_payer": "9qvxpJNj8dKUdZyDzA9XSrvG3eCjxuPu5v5MG8BQiQyS",
+    "signers": [
+      "9qvxpJNj8dKUdZyDzA9XSrvG3eCjxuPu5v5MG8BQiQyS"
+    ],
+    "lookup_tables": [],
+    "instructions": [
+      {
+        "index": "0",
+        "program": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+        "name": "Memo",
+        "category": "benign",
+        "inner": false
+      },
+      {
+        "index": "1",
+        "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "name": "TransferCheckedWithFee",
+        "category": "transfer",
+        "inner": false
+      }
+    ]
+  },
+  "outflow": {
+    "sol_lamports": "5000",
+    "token_transfers": [
+      {
+        "instruction": "1",
+        "name": "TransferCheckedWithFee",
+        "mint": "3HPn55C7cGVprXCZ6hu9qV8dQQ3m7C2qEvh5xRqKWTwR",
+        "from": "PcDpZq7qGQNF8uW8bWg44QfoC8zZxzZ7c9eFUm2pWNZ",
+        "to": "3xmm7UHmFd4sv4ofN3jqij4QdxDZ4g3HUXfuhWAwTVK8",
+        "amount": "10000000",
+        "transfer_fee": "200000",
+        "recipient_gets": "9800000"
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "PF-PARSE",
+      "result": "pass",
+      "detail": "canonical v0 message, 337 bytes"
+    },
+    {
+      "id": "PF-UNSIGNED",
+      "result": "pass",
+      "detail": "no signatures present"
+    },
+    {
+      "id": "PF-SIGNER",
+      "result": "pass",
+      "detail": "fee payer 9qvxpJNj8dKUdZyDzA9XSrvG3eCjxuPu5v5MG8BQiQyS and 0 other signer(s) are listed"
+    },
+    {
+      "id": "PF-ALT",
+      "result": "pass",
+      "detail": "no lookup tables"
+    },
+    {
+      "id": "PF-SIM",
+      "result": "pass",
+      "detail": "simulation succeeded at slot 527936781 (9777 compute units)"
+    },
+    {
+      "id": "PF-PROG",
+      "result": "pass",
+      "detail": "all 2 program(s) are allowed, including CPIs"
+    },
+    {
+      "id": "PF-AUTH",
+      "result": "pass",
+      "detail": "no authority, delegate, mint, freeze, close, assign or upgrade instruction"
+    },
+    {
+      "id": "PF-IX",
+      "result": "pass",
+      "detail": "every instruction on a known program was recognised"
+    },
+    {
+      "id": "PF-OUT-SOL",
+      "result": "pass",
+      "detail": "SOL outflow 5000 lamports (declared 0, simulated 5000, network fee included) within cap 20000000"
+    },
+    {
+      "id": "PF-OUT-TOKEN",
+      "result": "pass",
+      "detail": "mint 3HPn55C7cGVprXCZ6hu9qV8dQQ3m7C2qEvh5xRqKWTwR: outflow 10000000 raw units, of which transfer fee 200000, recipient gets 9800000; simulated drop 10000000; cap 25000000"
+    },
+    {
+      "id": "PF-FEE",
+      "result": "pass",
+      "detail": "mint 3HPn55C7cGVprXCZ6hu9qV8dQQ3m7C2qEvh5xRqKWTwR transfer fee 200 bps (scheduled 200 bps) within policy 200 bps"
+    },
+    {
+      "id": "PF-EXT",
+      "result": "pass",
+      "detail": "no mint uses a denied extension (TransferHook, PermanentDelegate, PausableConfig, ConfidentialTransferMint, DefaultAccountState)"
+    },
+    {
+      "id": "PF-RECIP",
+      "result": "pass",
+      "detail": "every recipient is listed"
+    }
+  ],
+  "receipt_sha256": "5cce4ce06cc023f20d471c786c019eca4c94041a51f32d3af0ae2792e8d7a258"
+}

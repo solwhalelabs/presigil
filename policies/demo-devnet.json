@@ -1,0 +1,11 @@
+{
+  "$comment": "Demo policy for the devnet RATCH examples. Raw units: RATCH has 6 decimals.",
+  "version": 1,
+  "allowed_programs": ["system", "token-2022", "memo", "compute-budget"],
+  "allowed_signers": ["9qvxpJNj8dKUdZyDzA9XSrvG3eCjxuPu5v5MG8BQiQyS"],
+  "allowed_recipients": ["HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC"],
+  "max_sol_outflow_lamports": "20000000",
+  "mints": {
+    "3HPn55C7cGVprXCZ6hu9qV8dQQ3m7C2qEvh5xRqKWTwR": { "max_outflow": "25000000", "max_fee_bps": 200 }
+  }
+}
