@@ -53,7 +53,7 @@ units. Every rule fails closed: anything the checker cannot read or decode is a 
 | Mint with a hook, permanent delegate or pause switch | PF-EXT. |
 | Instruction the checker does not understand | PF-IX / PF-PROG deny. |
 | Malformed or padded bytes | PF-PARSE. |
-| Receipt edited afterwards | `receipt_sha256` over the receipt; `policy_sha256` and `message_sha256` bind policy and bytes. |
+| Receipt edited afterwards | `receipt_sha256` over the receipt; `policy_sha256` and `message_sha256` bind policy and bytes. With `--prev-receipt`, `prev_receipt_sha256` links a receipt to the previous one, so removing or editing an earlier receipt breaks the link. Nothing signs the receipts, so anyone who can rewrite the whole sequence can recompute every hash. |
 
 ## Out of scope and residual risk (v1)
 

@@ -1,7 +1,7 @@
 {
-  "name": "policy-firewall",
+  "name": "presigil",
   "version": "0.1.0",
-  "description": "Pre-sign policy firewall for Solana transactions: inspect and simulate, never sign",
+  "description": "Presigil: pre-sign policy check for Solana transactions. Inspects and simulates the final bytes; never signs",
   "main": "src/firewall.ts",
   "scripts": {
     "test": "node --test test/*.test.ts",
@@ -16,7 +16,7 @@
     "bs58": "^4.0.1"
   },
   "bin": {
-    "pfw": "src/cli.ts"
+    "presigil": "src/cli.ts"
   },
   "engines": {
     "node": ">=22.18"

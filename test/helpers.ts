@@ -17,7 +17,7 @@ export function rpcFor(name: string, edit?: (fx: Record<string, any>) => void) {
   if (!edit) return replayRpc(path);
   const fx = JSON.parse(readFileSync(path, 'utf8'));
   edit(fx);
-  const tmp = join(mkdtempSync(join(tmpdir(), 'pfw-')), 'fx.json');
+  const tmp = join(mkdtempSync(join(tmpdir(), 'presigil-')), 'fx.json');
   writeFileSync(tmp, JSON.stringify(fx));
   return replayRpc(tmp);
 }

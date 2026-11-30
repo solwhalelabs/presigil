@@ -4,7 +4,7 @@ Run `sh demo/run.sh` (Node 22.18 or newer, after `npm install`). It builds two *
 existing devnet accounts and checks them with `policies/demo-devnet.json` against https://api.devnet.solana.com.
 Nothing is signed, sent, airdropped or created; the only RPC calls are reads and `simulateTransaction`
 (`sigVerify:false`, `replaceRecentBlockhash:true`). The receipts from the run on 30 Nov 2026
-(13:51 Asia/Nicosia, 11:51 UTC) are in `demo/receipts/`.
+(13:57 Asia/Nicosia, 11:57 UTC, re-run after the rename to Presigil) are in `demo/receipts/`.
 
 ## Devnet accounts used (all found on-chain; none created)
 
@@ -33,7 +33,7 @@ The caller describes it as a 0.01 SOL payment, and the first two instructions ma
 "Payment: 0.01 SOL to supplier", System transfer of 10000000 lamports to the listed recipient). The same
 bytes also contain Token-2022 `ApproveChecked` (unlimited delegate for the attacker address on the RATCH
 account) and `SetAuthority` (close authority to the attacker address).
-**Simulation succeeded**, so a simulate-only check would have passed it. The firewall denied it on PF-AUTH,
+**Simulation succeeded**, so a simulate-only check would have passed it. Presigil denied it on PF-AUTH,
 naming instructions 2 and 3.
 
 ## Tests

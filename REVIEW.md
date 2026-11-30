@@ -1,4 +1,7 @@
-# Review of FeeeeelixWong/solana-policy-firewall (MIT), and the decision
+# Review of FeeeeelixWong/solana-policy-firewall (MIT), the decision, and comparable projects
+
+The project was renamed from the working name policy-firewall to Presigil on 30 Nov 2026. The rule IDs keep
+their `PF-` prefix.
 
 Reviewed 30 Nov 2026, read-only clone of https://github.com/FeeeeelixWong/solana-policy-firewall at
 commit c6de446683cd85cd5a40a5da758ed6bca9b797b5 (27 Jul 2026). Licence: MIT, "Copyright (c) 2026 Felix Wong".
@@ -48,3 +51,23 @@ next to ours in LICENSE.
 - Durable-nonce proof and simulation without blockhash replacement (we replace the blockhash, as the demo
   brief requires; see the residual-risk note in POLICY.md).
 - Explicit priority-fee and per-transaction fee bounds (we cap total SOL outflow from simulation instead).
+
+## Comparable projects (read 30 Nov 2026)
+
+One line each, from each repository's README and, for Signhold, its Solana adapter, policy rules and log code.
+
+- **[Radmo3/signhold](https://github.com/Radmo3/signhold)** (Apache-2.0, created 5 Nov 2026, read at 13c1041):
+  the closest project and much broader than Presigil: EVM and Solana, simulation plus policy, a contract
+  reputation layer, human approval signed by registered devices, an on-chain EVM guard contract, an SDK that wraps
+  existing signers, and a hash-chained, optionally Ed25519-signed decision log; its Solana adapter decodes
+  top-level instructions (Token and Token-2022 program IDs) and diffs simulated balances, but we found no
+  inner-instruction decoding or Token-2022 transfer-fee or extension checks in `packages/sim-solana` or
+  `packages/policy`, which is where Presigil is narrower and deeper.
+- **[solana-foundation/kora](https://github.com/solana-foundation/kora)** (MIT): a Solana relayer and
+  paymaster with configurable validation rules and Token-2022 extension filtering; it signs as the fee payer
+  with keys it manages (private key, Turnkey, Privy and others), so its rules protect the operator's fee payer
+  rather than acting as a pre-sign check in front of an arbitrary signer; the two could sit side by side.
+- **[luisjpf/txgate](https://github.com/luisjpf/txgate)** (MIT or Apache-2.0): a self-hosted multi-chain
+  signing server (Ethereum, Bitcoin, Solana) whose policy engine (amount limits, address allowlists) guards
+  keys it stores itself in encrypted files; Presigil holds no keys and sits before whatever signer is already
+  in use, at the cost of not being able to enforce anything on its own.

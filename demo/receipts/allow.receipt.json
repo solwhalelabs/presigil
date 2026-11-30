@@ -1,8 +1,8 @@
 {
   "receipt_version": 1,
-  "tool": "policy-firewall 0.1.0",
+  "tool": "presigil 0.1.0",
   "decision": "ALLOW",
-  "timestamp": "2026-11-30T11:51:08.559Z",
+  "timestamp": "2026-11-30T11:57:32.596Z",
   "network": "devnet",
   "rpc_host": "api.devnet.solana.com",
   "intent_as_described": "Pay invoice 1042: 10 RATCH",
@@ -10,12 +10,12 @@
   "message_sha256": "828e869bfa0317803218945caa03f193cb696a051b779a540b2cd78eca444d61",
   "transaction_sha256": "2367582bdc87d2e54090044209d5fc142e731c743a1f2d6de94fd48f66469d39",
   "signature": null,
-  "signature_note": "the firewall never signs, so there is no transaction signature; message_sha256 identifies the bytes to be signed",
+  "signature_note": "presigil never signs, so there is no transaction signature; message_sha256 identifies the bytes to be signed",
   "policy_sha256": "3cd3a2f2b100bcc4fc1cdae7e7809253da844416c4b9ecd54fa167a510784c95",
   "simulation": {
     "ok": true,
     "err": null,
-    "slot": 527936781,
+    "slot": 527938380,
     "units_consumed": 9777,
     "sig_verify": false,
     "replace_recent_blockhash": true,
@@ -93,7 +93,7 @@
     {
       "id": "PF-SIM",
       "result": "pass",
-      "detail": "simulation succeeded at slot 527936781 (9777 compute units)"
+      "detail": "simulation succeeded at slot 527938380 (9777 compute units)"
     },
     {
       "id": "PF-PROG",
@@ -136,5 +136,6 @@
       "detail": "every recipient is listed"
     }
   ],
-  "receipt_sha256": "5cce4ce06cc023f20d471c786c019eca4c94041a51f32d3af0ae2792e8d7a258"
+  "prev_receipt_sha256": null,
+  "receipt_sha256": "5e0f94c4d94383fe8c594ab933a17c68be1cba9342f624f1e0abb7a5aeb9beb5"
 }

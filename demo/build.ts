@@ -15,6 +15,7 @@ export const DEVNET = {
   recipientWallet: 'HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC', // owner of the destination token account
 };
 // An address nobody holds a key for (a hash, not a keypair). Stands in for an attacker.
+// The seed string keeps the project's old working name so the recorded fixtures stay byte-identical.
 export const ATTACKER = new PublicKey(createHash('sha256').update('policy-firewall demo: attacker address').digest());
 const MEMO = new PublicKey('MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr');
 // Placeholder blockhash: simulation replaces it, and it keeps the message bytes deterministic.

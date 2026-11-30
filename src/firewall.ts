@@ -13,10 +13,19 @@ const DECODED = new Set([SYSTEM, TOKEN, TOKEN_2022, ATA, COMPUTE_BUDGET, MEMO, M
 const ADDRESS_LOOKUP_TABLE_PROGRAM = 'AddressLookupTab1e1111111111111111111111111';
 
 export interface RuleHit { id: string; result: 'pass' | 'deny'; detail: string }
-export interface Options { now?: Date; intent?: string; network?: string; rpcHost?: string }
+export interface Options { now?: Date; intent?: string; network?: string; rpcHost?: string; prevReceiptSha256?: string }
+
 
 const sha256 = (b: Uint8Array | string) => createHash('sha256').update(b).digest('hex');
 const b64 = (s: string) => Buffer.from(s, 'base64');
+
+export const TOOL = 'presigil';
+
+/** Recompute receipt_sha256 over a receipt as written (every field except receipt_sha256 itself). */
+export function receiptHash(receipt: any): string {
+  const { receipt_sha256: _omit, ...body } = receipt;
+  return sha256(JSON.stringify(body));
+}
 
 async function accounts(rpc: Rpc, keys: string[]) {
   const out: Record<string, { owner: string; lamports: bigint; data: Buffer } | null> = {};
@@ -57,9 +66,10 @@ export async function evaluate(txBase64: string, loaded: Loaded, rpc: Rpc, opts:
     // Stop before any RPC call: the bytes a signer would see are ambiguous.
     deny('PF-PARSE', 'transaction bytes are not canonical (re-serialised bytes differ, e.g. trailing data)');
     const receipt: any = {
-      receipt_version: 1, tool: `policy-firewall ${VERSION}`, decision: 'DENY', timestamp: (opts.now ?? new Date()).toISOString(),
+      receipt_version: 1, tool: `${TOOL} ${VERSION}`, decision: 'DENY', timestamp: (opts.now ?? new Date()).toISOString(),
       network: opts.network ?? 'devnet', rpc_host: opts.rpcHost, intent_as_described: opts.intent ?? null,
       message_sha256: null, transaction_sha256: sha256(raw), signature: null, policy_sha256: loaded.sha256, simulation: null, rules: hits,
+      prev_receipt_sha256: opts.prevReceiptSha256 ?? null,
     };
     receipt.receipt_sha256 = sha256(JSON.stringify(receipt));
     return receipt;
@@ -257,7 +267,7 @@ export async function evaluate(txBase64: string, loaded: Loaded, rpc: Rpc, opts:
   const decision = hits.some(h => h.result === 'deny') ? 'DENY' : 'ALLOW';
   const receipt: any = {
     receipt_version: 1,
-    tool: `policy-firewall ${VERSION}`,
+    tool: `${TOOL} ${VERSION}`,
     decision,
     timestamp: (opts.now ?? new Date()).toISOString(),
     network: opts.network ?? 'devnet',
@@ -267,7 +277,7 @@ export async function evaluate(txBase64: string, loaded: Loaded, rpc: Rpc, opts:
     message_sha256: sha256(messageBytes),
     transaction_sha256: sha256(raw),
     signature: null,
-    signature_note: 'the firewall never signs, so there is no transaction signature; message_sha256 identifies the bytes to be signed',
+    signature_note: 'presigil never signs, so there is no transaction signature; message_sha256 identifies the bytes to be signed',
     policy_sha256: loaded.sha256,
     simulation: {
       ok: simOk, err: sv.err, slot: sim.context.slot, units_consumed: sv.unitsConsumed ?? null,
@@ -279,6 +289,7 @@ export async function evaluate(txBase64: string, loaded: Loaded, rpc: Rpc, opts:
     },
     outflow: { sol_lamports: String(solOut), token_transfers: tokenRows },
     rules: hits,
+    prev_receipt_sha256: opts.prevReceiptSha256 ?? null,
   };
   receipt.receipt_sha256 = sha256(JSON.stringify(receipt));
   return receipt;

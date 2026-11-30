@@ -1,6 +1,6 @@
 #!/bin/sh
 # Devnet demo. Builds two unsigned transactions from existing devnet accounts, then checks them.
-# Nothing is signed or sent: the firewall only reads accounts and calls simulateTransaction.
+# Nothing is signed or sent: presigil only reads accounts and calls simulateTransaction.
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p demo/out
