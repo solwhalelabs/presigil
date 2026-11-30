@@ -65,9 +65,20 @@ One line each, from each repository's README and, for Signhold, its Solana adapt
   `packages/policy`, which is where Presigil is narrower and deeper.
 - **[solana-foundation/kora](https://github.com/solana-foundation/kora)** (MIT): a Solana relayer and
   paymaster with configurable validation rules and Token-2022 extension filtering; it signs as the fee payer
-  with keys it manages (private key, Turnkey, Privy and others), so its rules protect the operator's fee payer
+  with keys it manages (a local keypair, Turnkey, Privy and others), so its rules protect the operator's fee payer
   rather than acting as a pre-sign check in front of an arbitrary signer; the two could sit side by side.
 - **[luisjpf/txgate](https://github.com/luisjpf/txgate)** (MIT or Apache-2.0): a self-hosted multi-chain
   signing server (Ethereum, Bitcoin, Solana) whose policy engine (amount limits, address allowlists) guards
   keys it stores itself in encrypted files; Presigil holds no keys and sits before whatever signer is already
   in use, at the cost of not being able to enforce anything on its own.
+- **SignGate by NoHands ([nohandsai.org/signgate](https://nohandsai.org/signgate), code at
+  [lukekwan/agent-payment-guard](https://github.com/lukekwan/agent-payment-guard), MIT)**: a hosted decision
+  API that answers ALLOW, REQUIRE_APPROVAL or DENY before an agent pays or triggers a signer, with budgets,
+  recipient lists, merchant and domain evidence and optional EVM intent decoding, centred on x402/USDC
+  payments on Base; like Presigil it holds no keys, but it is a hosted, chain-agnostic payment-policy service,
+  while Presigil is a self-hosted check of the final Solana transaction bytes and has no human-approval path.
+- **[countersign.network](https://countersign.network/)** (`@countersign/sdk`, `@countersign/mcp`, Apache-2.0
+  open core): presented as a kill switch for agents that spend money: one policy compiled to the native controls of
+  several agent-wallet backends (Coinbase, Turnkey, Openfort, a Visa card rail) plus a freeze across all of
+  them and a signed ledger; it governs wallets at the vendor level, while Presigil inspects one Solana
+  transaction before signing and cannot freeze or enforce anything itself.
