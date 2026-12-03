@@ -20,6 +20,23 @@ operator-written policy before any signer sees them.
 
 Self-hosted CLI and TypeScript library. By SolWhale Labs. MIT licence.
 
+## Install and quick start
+
+Presigil runs from a clone: Node runs the TypeScript sources directly, so there is no build step. Needs Node 22.18 or newer. The package is not on npm, and `npx github:solwhalelabs/presigil` does not work yet, because Node will not run TypeScript files from inside `node_modules`.
+
+```sh
+git clone https://github.com/solwhalelabs/presigil.git && cd presigil && npm ci
+npm test
+sh demo/run.sh 2>/dev/null
+grep -B1 -A1 '"result": "deny"' demo/out/deny.receipt.json
+```
+
+`npm test` runs offline against recorded devnet responses. `sh demo/run.sh` builds two unsigned devnet transactions, checks them with `policies/demo-devnet.json` and writes a receipt for each: the first is allowed, the second is denied. The `2>/dev/null` hides a harmless `bigint: Failed to load bindings, pure JS will be used` line that a dependency prints when its optional native part is not built. The `grep` shows which rule denied the second transaction.
+
+![Terminal output of the Presigil demo: the allow case exits 0, the deny case exits 3, and the receipt lists the two authority changes that were denied](docs/quickstart.png)
+
+The screenshot is the real output of those commands. Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## What it checks
 
 See [POLICY.md](POLICY.md) for the policy language, the rules and the threat model. In short: unknown
@@ -39,7 +56,7 @@ sh demo/run.sh   # the two devnet demo cases, see DEMO.md
 npm test         # offline, replays recorded devnet responses
 ```
 
-Installed as a package, the command is `presigil`. Requires Node 22.18 or newer (runs the TypeScript
+The package declares a `presigil` command, but it cannot be run from a `node_modules` install yet (see above); use `node src/cli.ts` from a clone. Requires Node 22.18 or newer (runs the TypeScript
 sources directly). Dependencies: `@solana/web3.js`, `@solana/spl-token`, `bs58`.
 
 ## Receipt
