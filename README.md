@@ -49,6 +49,7 @@ submit; it only reads accounts and calls `simulateTransaction` (`sigVerify:false
 
 ```sh
 npm install
+node src/cli.ts --version
 node src/cli.ts check --policy policies/demo-devnet.json --tx tx.b64 [--intent "what the caller says it does"] \
   [--rpc https://api.devnet.solana.com] [--out receipt.json] [--prev-receipt previous.json]
 # exit 0 = ALLOW, 3 = DENY, 1 = error
@@ -58,6 +59,10 @@ npm test         # offline, replays recorded devnet responses
 
 The package declares a `presigil` command, but it cannot be run from a `node_modules` install yet (see above); use `node src/cli.ts` from a clone. Requires Node 22.18 or newer (runs the TypeScript
 sources directly). Dependencies: `@solana/web3.js`, `@solana/spl-token`, `bs58`.
+
+Unknown options and options missing a value exit with an error. Use `--option=VALUE`
+for a literal value that looks like a flag, such as `--intent=--out`. Use an ISO date such as
+`2026-11-30T12:00:00Z` for `--now`.
 
 ## Receipt
 
