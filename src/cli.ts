@@ -10,19 +10,50 @@ const USAGE = `presigil ${VERSION}: pre-sign policy check for Solana transaction
   presigil check --policy FILE --tx FILE|BASE64 [--intent TEXT] [--rpc URL] [--out FILE] [--prev-receipt FILE]
                  [--record FILE | --replay FILE] [--now ISO]
   presigil build-demo allow|deny|ata [--out FILE]
+  presigil --version
+Use --option=VALUE for a literal value like --out (for example, --intent=--out).
 --prev-receipt links the new receipt to an earlier one: its receipt_sha256 is recomputed, then stored as prev_receipt_sha256.
 Exit codes: 0 ALLOW, 3 DENY, 1 error. Default RPC: https://api.devnet.solana.com`;
 
+const VALUE_OPTIONS = new Set([
+  'policy', 'tx', 'intent', 'rpc', 'out', 'prev-receipt', 'record', 'replay', 'now',
+]);
+
 function args(argv: string[]) {
-  const o: Record<string, string> = {}; const pos: string[] = [];
+  const o: Record<string, string> = {};
+  const pos: string[] = [];
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i].startsWith('--')) { o[argv[i].slice(2)] = argv[i + 1]; i++; } else pos.push(argv[i]);
+    const token = argv[i];
+    if (!token.startsWith('--')) {
+      pos.push(token);
+      continue;
+    }
+    const equals = token.indexOf('=');
+    const name = equals === -1 ? token.slice(2) : token.slice(2, equals);
+    if (!VALUE_OPTIONS.has(name)) throw new Error(`unknown option ${token}`);
+    const attached = equals !== -1;
+    const value = attached ? token.slice(equals + 1) : argv[++i];
+    if (value === undefined || (value === '' && name !== 'intent')) {
+      throw new Error(`--${name} needs a value`);
+    }
+    // Identify the option from its name even if its attached value contains spaces.
+    if (!attached && /^--\S*$/.test(value.split('=', 1)[0])) {
+      throw new Error(`--${name} needs a value`);
+    }
+    o[name] = value;
   }
   return { o, pos };
 }
 
 async function main() {
-  const { o, pos } = args(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  if (argv.length === 1 && argv[0] === '--version') {
+    console.log(`presigil ${VERSION}`);
+    return 0;
+  }
+  const { o, pos } = args(argv);
+  const now = o.now === undefined ? undefined : new Date(o.now);
+  if (now && Number.isNaN(now.getTime())) throw new Error('--now must be an ISO date');
   if (pos[0] === 'build-demo') {
     const tx = pos[1] === 'allow' ? buildAllow() : pos[1] === 'deny' ? buildDeny() : pos[1] === 'ata' ? buildAtaCreate() : null;
     if (!tx) throw new Error('build-demo needs allow or deny');
@@ -41,7 +72,7 @@ async function main() {
     prevReceiptSha256 = prev.receipt_sha256;
   }
   const receipt = await evaluate(tx, loadPolicy(o.policy), rpc, {
-    intent: o.intent, prevReceiptSha256, now: o.now ? new Date(o.now) : undefined, rpcHost: new URL(url).hostname,
+    intent: o.intent, prevReceiptSha256, now, rpcHost: new URL(url).hostname,
   });
   if (o.record) (rpc as any).save();
   const text = JSON.stringify(receipt, null, 2);
